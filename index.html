@@ -421,11 +421,16 @@ function updateClock(){
 
 // ═══ TAB SWITCH ════════════════════════════════════════
 function switchTab(i){
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>{
+    p.style.display='';          // Limpia cualquier estilo inline remanente
+    p.classList.remove('active');
+  });
   document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab'+i).classList.add('active');
   document.querySelectorAll('.tnav')[i].classList.add('active');
   AT=i;
+  // Fuerza redimensionamiento de gráficos Chart.js al mostrar el tab
+  setTimeout(()=>Object.values(CU).forEach(c=>{try{c.resize();}catch(e){}}),50);
 }
 
 // ═══ DATA HELPERS ══════════════════════════════════════
@@ -1244,7 +1249,7 @@ function closePdfModal(){ document.getElementById('pdfOverlay').classList.remove
 function selPdfOpt(el){ document.querySelectorAll('.pdf-option').forEach(o=>o.classList.remove('selected')); el.closest('.pdf-option').classList.add('selected'); }
 
 function forceShowTab(idx){ for(let i=0;i<3;i++){const p=document.getElementById('tab'+i);if(p)p.style.display=(i===idx)?'block':'none';} }
-function restoreTabDisplay(){ for(let i=0;i<3;i++){const p=document.getElementById('tab'+i);if(p)p.style.display=(i===AT)?'block':'none';} }
+function restoreTabDisplay(){ for(let i=0;i<3;i++){const p=document.getElementById('tab'+i);if(p)p.style.display='';} switchTab(AT); }
 
 async function runExportPdf(){
   if(typeof html2canvas==='undefined'||typeof window.jspdf==='undefined'){
